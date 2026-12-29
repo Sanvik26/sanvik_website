@@ -10,6 +10,14 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-LKDNVKXWEF', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  // Google Ads conversion tracking. id = the tag ID from Google Ads (Goals > Google tag), like AW-123456789.
+  // labels = the conversion label of each Google Ads conversion action; leave '' until that action exists.
+  window.SANVIK_ADS = { id: 'AW-XXXXXXXXXX', labels: { care: '', join: '', phone: '' } };
+  if (/^AW-\d+$/.test(SANVIK_ADS.id)) gtag('config', SANVIK_ADS.id, { allow_ad_personalization_signals: false });
+  function adsConversion(key){
+    var a = window.SANVIK_ADS;
+    if (a && /^AW-\d+$/.test(a.id) && a.labels[key]) gtag('event', 'conversion', { send_to: a.id + '/' + a.labels[key] });
+  }
 </script>
 <title>Privacy Policy | Sanvik Home Care</title>
 <meta name="description" content="How Sanvik Home Care collects, uses and protects the information you share through our website, phone and email.">
@@ -66,14 +74,14 @@
 <main>
   <p class="eyebrow">Privacy Policy</p>
   <h1>Your privacy matters to us</h1>
-  <p class="updated">Last updated: November 15, 2026</p>
+  <p class="updated">Last updated: December 29, 2026</p>
 
   <div class="summary">
     <h2>The short version</h2>
     <ul>
       <li>We collect only what you choose to send us, so we can call you back about care or a job.</li>
       <li>We never sell or rent your information, and we don't use it for advertising.</li>
-      <li>We use Google Analytics to see how many people visit our site and which pages help them. You can opt out.</li>
+      <li>We use Google Analytics and Google Ads conversion tracking to see how many people visit our site and which pages and ads help them. You can opt out.</li>
       <li>Please don't send medical details through the website. We'll talk them through by phone.</li>
       <li>You can ask us to see, correct or delete your information at any time.</li>
     </ul>
@@ -87,7 +95,8 @@
   <p><strong>When you refer someone to us,</strong> we ask for your name and email address (and, if you choose, your phone number and how you know them), plus the first name, phone number and town of the person you're referring. We ask you to confirm that they or their family know about the referral and are happy for us to contact them. We use your email to confirm we received the referral.</p>
   <p><strong>When you call, text or email us,</strong> we receive your phone number or email address and whatever you choose to tell us.</p>
   <p><strong>Basic technical information.</strong> Like most websites, our hosting provider automatically records standard details such as your IP address, browser type and the pages you visit, to keep the site running and secure.</p>
-  <p><strong>Website analytics.</strong> We use Google Analytics to understand how visitors use our site, for example how many people visit, which pages they view, roughly where they are (city or region), what device they use, and whether they tap our phone or email links or send a form. Google Analytics uses cookies and similar technology to collect this. It does not receive the names, phone numbers or other details you type into our forms. We do not use advertising cookies or tracking pixels, and we have turned off Google's advertising features for our site.</p>
+  <p><strong>Website analytics.</strong> We use Google Analytics to understand how visitors use our site, for example how many people visit, which pages they view, roughly where they are (city or region), what device they use, and whether they tap our phone or email links or send a form. Google Analytics uses cookies and similar technology to collect this. It does not receive the names, phone numbers or other details you type into our forms. </p>
+  <p><strong>Google Ads conversion tracking.</strong> We advertise on Google. When you come to our site from one of our Google ads, Google Ads uses a cookie to tell us whether that visit led to a phone tap or a form being sent, so we can see which ads are working. Google does not receive the names, phone numbers or other details you type into our forms. We do not use remarketing (ads that follow you around the web based on your visit), and we have turned off Google's ad personalization features for our site.</p>
 
   <h2>How we use it</h2>
   <ul>
@@ -106,13 +115,13 @@
   <h2>Who we share it with</h2>
   <p>We don't sell, rent or trade your personal information. We share it only:</p>
   <ul>
-    <li><strong>With service providers that help us run the business,</strong> such as our website host and form service (Netlify), our website analytics provider (Google Analytics), our email provider (Google Workspace) and our phone service. They may use your information only to provide their services to us.</li>
+    <li><strong>With service providers that help us run the business,</strong> such as our website host and form service (Netlify), our website analytics and advertising provider (Google Analytics and Google Ads), our email provider (Google Workspace) and our phone service. They may use your information only to provide their services to us.</li>
     <li><strong>When the law requires it,</strong> for example to respond to a valid legal request or to protect someone's safety.</li>
   </ul>
   <p>Our website loads fonts from Google Fonts, which means your browser connects to Google's servers when you visit. You can read how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
 
   <h2>Cookies and analytics choices</h2>
-  <p>You can block or delete cookies in your browser settings, and the site will still work. To stop Google Analytics from collecting information about your visits on any website, you can install Google's <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a>. Google Analytics data for our site is kept for a limited time and then deleted automatically.</p>
+  <p>You can block or delete cookies in your browser settings, and the site will still work. To stop Google Analytics from collecting information about your visits on any website, you can install Google's <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a>. Google Analytics data for our site is kept for a limited time and then deleted automatically. To manage how Google uses advertising cookies, visit Google's <a href="https://myadcenter.google.com" target="_blank" rel="noopener">My Ad Center</a>.</p>
 
   <h2>How long we keep it</h2>
   <p>We keep inquiries only as long as we need them to respond and follow up, and then delete them. If you become a client or join our team, we keep your records for as long as New Jersey law and our policies require, and store them securely.</p>

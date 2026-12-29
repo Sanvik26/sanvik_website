@@ -10,6 +10,14 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-LKDNVKXWEF', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  // Google Ads conversion tracking. id = the tag ID from Google Ads (Goals > Google tag), like AW-123456789.
+  // labels = the conversion label of each Google Ads conversion action; leave '' until that action exists.
+  window.SANVIK_ADS = { id: 'AW-XXXXXXXXXX', labels: { care: '', join: '', phone: '' } };
+  if (/^AW-\d+$/.test(SANVIK_ADS.id)) gtag('config', SANVIK_ADS.id, { allow_ad_personalization_signals: false });
+  function adsConversion(key){
+    var a = window.SANVIK_ADS;
+    if (a && /^AW-\d+$/.test(a.id) && a.labels[key]) gtag('event', 'conversion', { send_to: a.id + '/' + a.labels[key] });
+  }
 </script>
 <title>Refer Someone | Sanvik Home Care, Union County, NJ</title>
 <meta name="description" content="Refer a family member, friend, neighbor or patient to Sanvik Home Care for in-home care across Union County and nearby Middlesex County towns, NJ. It takes about a minute.">
@@ -500,7 +508,7 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a'); if (!a || typeof gtag !== 'function') return;
     const h = a.getAttribute('href') || '';
-    if (h.startsWith('tel:')) gtag('event', 'phone_click');
+    if (h.startsWith('tel:')) { gtag('event', 'phone_click'); adsConversion('phone'); }
     else if (h.startsWith('mailto:')) gtag('event', 'email_click');
   });
 
@@ -525,7 +533,12 @@
       body: encode(data)
     })
     .then(() => {
-      if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_type: type === 'care' ? 'care_consultation' : (type === 'referral' ? 'client_referral' : 'caregiver_application') });
+      if (typeof gtag === 'function') {
+        const formType = type === 'care' ? 'care_consultation' : (type === 'referral' ? 'client_referral' : 'caregiver_application');
+        gtag('event', 'generate_lead', { form_type: formType });
+        gtag('event', formType + '_submit');
+        adsConversion(type);
+      }
       const msg = type === 'care'
         ? "Thank you — we've received your request and will call you back, usually within one business day."
         : (type === 'referral'
