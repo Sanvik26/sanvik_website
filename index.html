@@ -105,7 +105,7 @@
       "name": "How do we get started?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Call us or request a free consultation on this page. We'll talk through your loved one's needs, answer your questions and explain costs. Once you've signed our service agreement, our registered nurse visits your loved one at home, learns their needs and routines, and creates a care plan. We then match a caregiver and adjust the plan anytime as needs change."
+        "text": "Call us or request a free consultation on this page. We'll call you back the same day, talk through your loved one's needs, explain costs, and visit you at home if you'd like. It's free, with no obligation. Once you decide to go ahead and sign our service agreement, our registered nurse visits to learn your loved one's needs and routines and creates a care plan. We then match a caregiver and adjust the plan anytime as needs change."
       }
     },
     {
@@ -632,13 +632,13 @@
     <div class="step-grid">
       <div class="step">
         <div class="n">1</div>
-        <h3>Free consultation</h3>
-        <p>Call us or request a consultation online. We'll listen to what your loved one needs, answer your questions and explain our services and costs — no cost, no pressure.</p>
+        <h3>Free consultation &amp; home visit</h3>
+        <p>Call us or request a consultation online. We'll listen to what your loved one needs, explain our services and costs, and visit you at home if you'd like. It's free, with no obligation.</p>
       </div>
       <div class="step">
         <div class="n">2</div>
-        <h3>In-home assessment &amp; care plan</h3>
-        <p>Once you've signed our service agreement, our registered nurse visits your loved one at home, learns their needs and routines, and creates a personalized care plan.</p>
+        <h3>Nurse assessment &amp; care plan</h3>
+        <p>Once you decide to go ahead and sign our service agreement, our registered nurse visits to learn your loved one's needs and routines and creates a personalized care plan.</p>
       </div>
       <div class="step">
         <div class="n">3</div>
@@ -748,7 +748,7 @@
       </details>
       <details>
         <summary>How do we get started?</summary>
-        <p>Call us or request a free consultation on this page. We'll talk through your loved one's needs, answer your questions and explain costs. Once you've signed our service agreement, our registered nurse visits your loved one at home, learns their needs and routines, and creates a care plan. We then match a caregiver and adjust the plan anytime as needs change.</p>
+        <p>Call us or request a free consultation on this page. We'll call you back the same day, talk through your loved one's needs, explain costs, and visit you at home if you'd like. It's free, with no obligation. Once you decide to go ahead and sign our service agreement, our registered nurse visits to learn your loved one's needs and routines and creates a care plan. We then match a caregiver and adjust the plan anytime as needs change.</p>
       </details>
       <details>
         <summary>Is Sanvik Home Care licensed?</summary>
@@ -777,7 +777,7 @@
       <!-- Family form -->
       <div class="cta-card" id="care-form">
         <h3>Request a free care consultation</h3>
-        <p>Leave your details and we'll call you back, usually within one business day. Prefer to talk now? Call <a href="tel:+12015499619" style="color:#fff;font-weight:700">(201) 549-9619</a>.</p>
+        <p>Leave your details and we'll call you back the same day, including evenings and weekends. Prefer to talk now? Call <a href="tel:+12015499619" style="color:#fff;font-weight:700">(201) 549-9619</a>.</p>
         <form name="care-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-type="care" onsubmit="return handleSubmit(event,this.dataset.type)">
           <input type="hidden" name="form-name" value="care-request">
           <input type="hidden" name="subject" value="New care consultation request — Sanvik Home Care">
@@ -897,7 +897,7 @@
       if (!r.ok) throw new Error('Form not accepted');
       if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_type: type === 'care' ? 'care_consultation' : (type === 'referral' ? 'client_referral' : 'caregiver_application') });
       const msg = type === 'care'
-        ? "Thank you — we've received your request and will call you back, usually within one business day."
+        ? "Thank you — we've received your request and will call you back the same day."
         : (type === 'referral'
           ? "Thank you for the referral. We'll reach out to them within one business day."
           : "Thanks for your interest in joining us! We'll reach out within 1–2 business days.");
